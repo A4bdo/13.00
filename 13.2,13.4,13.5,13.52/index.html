@@ -1,11 +1,10 @@
-<!DOCTYPE html>
-<html lang="ar">
+=<!DOCTYPE html>
+<html lang="ar" manifest="cache.appcache">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ME4OO PS STORE - 13.52 FW Stable</title>
     <style>
-        /* 👁️ تصميم VIP عايم بالكامل فوق الخلفية وبدون أي مربعات ممسوحة */
         body {
             background-image: url("img.jpg") !important;
             background-size: cover !important;
@@ -24,52 +23,36 @@
             overflow: hidden;
         }
         
-        /* 🔄 تصميم حلقة الـ Loading الدائرية المتحركة الأنيقة مثل الأنظمة المستقرة */
-        .loader-ring {
-            border: 4px solid rgba(255, 255, 255, 0.1);
-            border-radius: 50%;
-            border-top: 4px solid #ffffff; /* حلقة بيضاء ناصعة تدور بنعومة */
-            width: 55px;
-            height: 55px;
-            animation: spin 1s linear infinite;
-            margin: 20px auto;
-            box-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
-        }
-        @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(3600deg); }
-        }
-
         .status-txt {
-            font-size: 24px;
+            font-size: 26px;
             font-weight: bold;
             color: #ffffff !important;
-            margin-top: 15px;
-            text-shadow: 0 2px 6px rgba(0,0,0,0.9);
+            margin: 25px auto;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.95);
+            letter-spacing: 0.5px;
         }
+
         .support-link {
             color: #ffffff !important;
             font-size: 19px;
             text-decoration: none;
             font-weight: bold;
             display: block;
-            margin-top: 25px;
+            margin-top: 20px;
             text-shadow: 0 2px 4px rgba(0,0,0,0.9);
         }
     </style>
 </head>
 <body>
-    <!-- عناصر عايمة بالكامل بالسنتر بدون صندوق مشوه للمظهر -->
     <h1 style="color: #e0a96d; font-size: 32px; margin-bottom: 5px; font-weight: bold; text-shadow: 0 2px 5px rgba(0,0,0,0.9);">ME4OO PS STORE</h1>
-    <h2 style="color: #ffffff !important; font-size: 26px; margin-bottom: 15px; font-weight: bold; text-shadow: 0 2px 5px rgba(0,0,0,0.9);">امانه عليك تصلي على حبيبك النبي</h2>
+    <h2 style="color: #ffffff !important; font-size: 26px; margin-bottom: 10px; font-weight: bold; text-shadow: 0 2px 5px rgba(0,0,0,0.9);">امانه عليك تصلي على حبيبك النبي</h2>
     
-    <!-- الدورية الفعالة للمشروع -->
-    <div class="loader-ring"></div>
-    <div id="state" class="status-txt">جاري فحص نواة النظام وحقن الأنوية...</div>
-    <!-- رقم الدعم الفني الخاص بمحلك عايم بالسنتر وبخط أبيض واضح جداً -->
+    <!-- الجملة المتغيرة بدلاً من الدائرة -->
+    <div id="state" class="status-txt">يرجى الانتظار... جاري تحميل GoldHEN 13.52</div>
+    
     <div class="support-link">💬 للدعم الفني للمحل: 01002342554</div>
 
-    <!-- ربط ملفات فريق RAW GAME المنفصلة بالترتيب البرمجي السليم لراحة الرام -->
+    <!-- ربط ملفات التعديل بالترتيب -->
     <script src="ps4_offsets.js"></script>
     <script src="int64.js"></script>
     <script src="mem.js"></script>
@@ -77,18 +60,54 @@
     <script src="jb.js"></script>
     
     <script>
-        // دالة تفعيل الأوفلاين الفوري والمستقر كلياً مع كسر عناد الكاش
-        window.onload = function() {
+        var stateDiv = document.getElementById("state");
+
+        function startExploit() {
+            stateDiv.innerHTML = "يرجى الانتظار... جاري تحميل GoldHEN 13.52";
             setTimeout(function() {
                 if (typeof create_payload === "function") {
-                    // سحب ملف البيلود الذهبي محلياً من كاش الجهاز طلقة واختفاء علامة الكراش
                     create_payload("goldhen.bin");
+                    setTimeout(function() {
+                        stateDiv.innerHTML = "GoldHEN 13.52 Loaded ...";
+                        stateDiv.style.color = "#4ade80";
+                    }, 2500);
                 } else {
-                    var stateDiv = document.getElementById("state");
-                    if(stateDiv) stateDiv.innerHTML = "❌ خطأ برمي: ملف الثغرة jb.js غير معرّف أو ناقص أوفلاين!";
+                    stateDiv.innerHTML = "❌ خطأ: ملف jb.js غير مكتمل أو مفقود!";
                 }
-            }, 400); // مهلة أمان قصيرة جداً لتهيئة الـ Webkit ومنع رسائل المساحة ممتلئة
-        };
+            }, 500);
+        }
+
+        if (window.applicationCache) {
+            window.applicationCache.addEventListener('downloading', function() {
+                stateDiv.innerHTML = "جاري حفظ ملفات الأوفلاين... لا تغلق الصفحة";
+            }, false);
+
+            window.applicationCache.addEventListener('progress', function(e) {
+                if (e.lengthComputable) {
+                    var percent = Math.round((e.loaded / e.total) * 100);
+                    stateDiv.innerHTML = "جاري تثبيت الكاش أوفلاين: " + percent + "%";
+                }
+            }, false);
+
+            window.applicationCache.addEventListener('cached', function() {
+                stateDiv.innerHTML = "✅ تم حفظ الأوفلاين بنجاح! اقفل النت وافتح المتصفح تاني";
+            }, false);
+
+            window.applicationCache.addEventListener('updateready', function() {
+                window.applicationCache.swapCache();
+                stateDiv.innerHTML = "✅ تم تحديث ملفات الأوفلاين! أعد تشغيل المتصفح";
+            }, false);
+
+            window.applicationCache.addEventListener('noupdate', function() {
+                startExploit();
+            }, false);
+
+            window.applicationCache.addEventListener('error', function() {
+                startExploit();
+            }, false);
+        } else {
+            window.onload = startExploit;
+        }
     </script>
 </body>
 </html>

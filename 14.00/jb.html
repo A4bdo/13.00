@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ar" dir="rtl" manifest="cache.appcache">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>ME4OO PS STORE - 14.00 FW</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0 !important;
+        padding: 0 !important;
+        min-height: 100vh !important;
+        background-image: url("img.jpg") !important;
+        background-size: cover !important;
+        background-position: center !important;
+        background-repeat: no-repeat !important;
+        background-attachment: fixed !important;
+        background-color: #000000 !important;
+        color: #ffffff !important;
+        font-family: sans-serif !important;
+        text-align: center !important;
+      }
+      #brand {
+        padding: 15px 10px;
+        border-bottom: 2px solid #e0a96d;
+        background: rgba(15, 20, 30, 0.75);
+        text-align: center;
+      }
+      #brand b {
+        color: #e0a96d;
+        font-size: 28px;
+        font-weight: 700;
+        text-shadow: 0 2px 6px rgba(0, 0, 0, 0.95);
+      }
+      #ramBox {
+        display: none;
+      }
+      .center-box {
+        position: fixed;
+        top: 50%;
+        left: 0;
+        right: 0;
+        transform: translateY(-50%);
+        padding: 0 15px;
+      }
+      .prayer-txt {
+        color: #ffffff;
+        font-size: 28px;
+        font-weight: bold;
+        margin: 0 0 25px 0;
+        text-shadow: 0 2px 8px rgba(0, 0, 0, 0.95);
+      }
+      #spin {
+        display: none !important;
+      }
+      #loading-txt {
+        font-size: 26px;
+        font-weight: bold;
+        color: #ffffff;
+        margin: 15px 0;
+        direction: rtl;
+        text-shadow: 0 2px 8px rgba(0, 0, 0, 0.95);
+      }
+      body.done #loading-txt,
+      body.fail #loading-txt {
+        display: none;
+      }
+      #msg {
+        display: none;
+        text-align: center;
+        font-size: 28px;
+        font-weight: bold;
+        margin: 15px 0;
+        direction: ltr;
+        text-shadow: 0 2px 8px rgba(0, 0, 0, 0.95);
+      }
+      body.fail #msg {
+        display: block;
+        color: #f87171;
+      }
+      body.done #msg {
+        display: block;
+        color: #4ade80;
+      }
+      #state,
+      #out {
+        display: none;
+      }
+      .byline {
+        position: fixed;
+        bottom: 18px;
+        left: 0;
+        right: 0;
+        text-align: center;
+        margin: 0;
+        color: #ffffff;
+        font-size: 20px;
+        font-weight: bold;
+        text-shadow: 0 2px 8px rgba(0, 0, 0, 0.95);
+      }
+    </style>
+  </head>
+  <body>
+    <div id="brand"><b>ME4OO PS STORE</b></div>
+    <div id="ramBox">RAM: checking...</div>
+    <div id="spin"></div>
+
+    <div class="center-box">
+      <h2 class="prayer-txt">امانه عليك تصلي على حبيبك النبي</h2>
+      <div id="loading-txt">يرجى الانتظار... جاري تحميل GoldHEN 14.00</div>
+      <div id="msg">GoldHEN 14.00 Loaded ...</div>
+    </div>
+
+    <div id="wrap">
+      <div id="state"></div>
+      <div id="out"></div>
+    </div>
+    <p class="byline">💬 للدعم الفني للمحل: 01002342554</p>
+    <script type="module">
+      import "./jb.js";
+    </script>
+  </body>
+</html>

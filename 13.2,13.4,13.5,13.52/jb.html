@@ -1,13 +1,16 @@
 <!DOCTYPE html>
-<html lang="ar">
+<html lang="ar" manifest="cache.appcache">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>تفعيل GoldHEN - ME4OO PS STORE</title>
+    <title>تفعيل GoldHEN 13.52 - ME4OO PS STORE</title>
     <style>
-        /* تنسيقات هادئة وفخمة مخصصة لشاشة الشحن بالسنتر تماماً */
         body {
-            background-color: #0b132b;
+            background-image: url("img.jpg") !important;
+            background-size: cover !important;
+            background-position: center !important;
+            background-repeat: no-repeat !important;
+            background-attachment: fixed !important;
             color: #ffffff;
             font-family: sans-serif;
             text-align: center;
@@ -17,66 +20,60 @@
             justify-content: center;
             min-height: 100vh;
             margin: 0;
+            overflow: hidden;
         }
-        .main-box {
-            background: rgba(20, 25, 35, 0.95);
-            border: 2px solid #e0a96d;
-            padding: 35px;
-            border-radius: 12px;
-            box-shadow: 0 8px 30px rgba(0,0,0,0.8);
-            min-width: 340px;
-        }
-        .loader-ring {
-            border: 5px solid rgba(224, 169, 109, 0.1);
-            border-radius: 50%;
-            border-top: 5px solid #e0a96d;
-            width: 50px;
-            height: 50px;
-            animation: spin 1s linear infinite;
-            margin: 25px auto;
-        }
-        @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
+        
         .status-txt {
-            font-size: 22px;
+            font-size: 26px;
             font-weight: bold;
             color: #ffffff !important;
-            margin-top: 15px;
-            text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+            margin: 25px auto;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.95);
+            letter-spacing: 0.5px;
+        }
+
+        .support-link {
+            color: #ffffff !important;
+            font-size: 19px;
+            text-decoration: none;
+            font-weight: bold;
+            display: block;
+            margin-top: 20px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.9);
         }
     </style>
 </head>
 <body>
-    <div class="main-box">
-        <!-- تثبيت شعار اسم محلك الفخم كلياً بالسنتر وبخط أبيض كبير -->
-        <h1 style="color: #e0a96d; font-size: 28px; margin-bottom: 5px; font-weight: bold;">ME4OO PS STORE</h1>
-        <!-- جملة الصلاة على النبي بالخط العريض واللون الأبيض الناصع والصريح -->
-        <h2 style="color: #ffffff !important; font-size: 24px; margin-bottom: 20px; font-weight: bold;">امانه عليك تصلي على حبيبك النبي</h2>
-        
-        <div class="loader-ring"></div>
-        <!-- حاوية النص التفاعلي الفوسفوري لعرض حالة الحقن الفعلي للمتصفح -->
-        <div id="state" class="status-txt">⏳ جاري قراءة وتفعيل ثغرة النواة أوفلاين...</div>
-    </div>
+    <h1 style="color: #e0a96d; font-size: 32px; margin-bottom: 5px; font-weight: bold; text-shadow: 0 2px 5px rgba(0,0,0,0.9);">ME4OO PS STORE</h1>
+    <h2 style="color: #ffffff !important; font-size: 26px; margin-bottom: 10px; font-weight: bold; text-shadow: 0 2px 5px rgba(0,0,0,0.9);">امانه عليك تصلي على حبيبك النبي</h2>
+    
+    <!-- الجملة المتغيرة بدلاً من الدائرة -->
+    <div id="state" class="status-txt">يرجى الانتظار... جاري تحميل GoldHEN 13.52</div>
+    
+    <div class="support-link">💬 للدعم الفني للمحل: 01002342554</div>
 
-    <!-- ربط كافة ملفات فريق RAW GAME المنفصلة بالترتيب الصحيح لسرعة الاستقرار في الرام -->
+    <!-- ربط ملفات التعديل بالترتيب -->
     <script src="ps4_offsets.js"></script>
     <script src="int64.js"></script>
     <script src="mem.js"></script>
     <script src="core.js"></script>
     <script src="jb.js"></script>
+    
     <script>
-        // دالة البدء الذكية والمؤمنة لتشغيل الجيلبريك أوفلاين في المحل
+        var stateDiv = document.getElementById("state");
+
         window.onload = function() {
             setTimeout(function() {
                 if (typeof create_payload === "function") {
-                    // تشغيل وحقن ملف الجولد هين المخزن محلياً على سيرفرك المباشر
                     create_payload("goldhen.bin");
+                    setTimeout(function() {
+                        stateDiv.innerHTML = "GoldHEN 13.52 Loaded ...";
+                        stateDiv.style.color = "#4ade80";
+                    }, 2500);
                 } else {
-                    document.getElementById("state").innerHTML = "❌ خطأ برمي: ملف تشغيل الثغرة jb.js غير معرّف أو ناقص أوفلاين!";
+                    stateDiv.innerHTML = "❌ خطأ: ملف jb.js غير مكتمل أو مفقود!";
                 }
-            }, 500); // مهلة نصف ثانية لضمان استقرار وجاهزية ذاكرة المتصفح
+            }, 500);
         };
     </script>
 </body>
