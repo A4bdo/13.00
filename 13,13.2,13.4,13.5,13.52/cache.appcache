@@ -1,0 +1,24 @@
+CACHE MANIFEST
+# rev 20261214-ME4OO-v2
+
+CACHE:
+index.html
+jb.html
+img.jpg
+jb.js
+core.js
+mem.js
+int64.js
+ps4_offsets.js
+rpc_worker.js
+payload2.bin
+goldhen.bin
+patches/1300.bin
+patches/1302.bin
+patches/1350.bin
+patches/1352.bin
+
+NETWORK:
+*
+
+FALLBACK:

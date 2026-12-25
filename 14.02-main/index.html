@@ -1,130 +1,65 @@
-<!doctype html>
-<html lang="ar" dir="rtl" manifest="offline.manifest">
+<!DOCTYPE html>
+<html lang="ar" manifest="afterglow/combined.appcache">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>ME4OO PS STORE - 14.02 GoldHEN</title>
-  <style>
-    * {
-      box-sizing: border-box;
-    }
-    html,
-    body {
-      margin: 0 !important;
-      padding: 0 !important;
-      min-height: 100vh !important;
-      background-image: url("img.jpg") !important;
-      background-size: cover !important;
-      background-position: center !important;
-      background-repeat: no-repeat !important;
-      background-attachment: fixed !important;
-      background-color: #000000 !important;
-      color: #ffffff !important;
-      font-family: sans-serif !important;
-      text-align: center !important;
-      display: flex !important;
-      flex-direction: column !important;
-      align-items: center !important;
-      justify-content: center !important;
-      overflow: hidden !important;
-    }
-
-    main {
-      background: rgba(15, 20, 30, 0.78);
-      border: 2px solid #e0a96d;
-      border-radius: 16px;
-      padding: 25px 35px;
-      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.9);
-      max-width: 500px;
-      width: 90%;
-    }
-
-    small {
-      display: block;
-      color: #e0a96d;
-      font-size: 30px;
-      font-weight: bold;
-      margin-bottom: 5px;
-      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.95);
-    }
-
-    .prayer-txt {
-      color: #ffffff;
-      font-size: 24px;
-      font-weight: bold;
-      margin: 0 0 15px 0;
-      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.95);
-    }
-
-    h1 {
-      color: #e0a96d;
-      font-size: 22px;
-      margin: 10px 0 5px 0;
-      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9);
-    }
-
-    p {
-      color: #ffffff;
-      font-size: 18px;
-      font-weight: bold;
-      margin: 5px 0 15px 0;
-    }
-
-    #start {
-      background: linear-gradient(135deg, #e0a96d, #c58940);
-      color: #0b132b;
-      border: none;
-      padding: 12px 35px;
-      font-size: 20px;
-      font-weight: bold;
-      border-radius: 10px;
-      cursor: pointer;
-      margin: 10px 0;
-      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.7);
-      transition: 0.2s;
-    }
-
-    #start:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-    }
-
-    #device {
-      color: #fbbf24;
-      font-size: 17px;
-      margin: 10px 0;
-    }
-
-    #cache-status {
-      color: #4ade80;
-      font-size: 18px;
-      font-weight: bold;
-      margin-top: 12px;
-      text-shadow: 0 2px 5px rgba(0, 0, 0, 0.9);
-    }
-
-    footer {
-      margin-top: 20px;
-      padding-top: 12px;
-      border-top: 1px solid rgba(224, 169, 109, 0.3);
-      color: #ffffff;
-      font-size: 18px;
-      font-weight: bold;
-      text-shadow: 0 2px 5px rgba(0, 0, 0, 0.9);
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ME4OO PS STORE لخدمات وصيانة البلايستيشن وتنزيل الألعاب</title>
+    <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-  <main>
-    <small>ME4OO PS STORE</small>
-    <h2 class="prayer-txt">امانه عليك تصلي على حبيبك النبي</h2>
-    <h1>تفعيل نظام PS4 &middot; سوفت 14.02</h1>
-    <p>GoldHEN v2.4b18.14</p>
-    <button id="start" disabled>بدء تفعيل GoldHEN</button>
-    <p id="device"></p>
-    <div id="cache-status">⏳ جاري فحص ملفات الأوفلاين...</div>
-    <footer>💬 للدعم الفني للمحل: 01002342554</footer>
-  </main>
-  <script src="host.js"></script>
+    <h1>ME4OO PS STORE لخدمات وصيانة البلايستيشن وتنزيل الألعاب</h1>
+
+    <h1 id="msgs" style="font-size: 30px; margin-top: 77px; margin-bottom: 455px;">
+        جاري تحميل GoldHEN v2.4b18.10... يرجى الانتظار
+    </h1>
+
+    <script>
+    var uaFull = navigator.userAgent;
+    var match = uaFull.match(/PlayStation 4[ /]([\d.]+)/i);
+    var isPS4 = match !== null;
+    var fwVersion = isPS4 ? match[1] : "Unknown";
+    var fwNum = parseFloat(fwVersion);
+
+    function onScriptError() {
+        msgs.innerHTML = "Content not Found! - Clear Browser Data and Re-Install Cache ...";
+    }
+
+    if (!isPS4) {
+        document.addEventListener("DOMContentLoaded", () => {
+            msgs.innerHTML = "يعمل من نظام 14.00 إلى 14.02";
+        });
+    } else {
+        if (fwNum >= 14.00 && fwNum <= 14.02) {
+            var script = document.createElement('script');
+            script.src = "src/strategy.js?v=26";
+            script.onerror = onScriptError;
+            script.onload = function () {
+                if (typeof parsePlayStationUA === 'function' && typeof routeFor === 'function') {
+                    var ps = parsePlayStationUA(navigator.userAgent);
+                    var route = ps ? routeFor(ps.console, ps.major, ps.minor) : null;
+                    if (route && route.supported) {
+                        // بعد ما نعرف إن السوفت مدعوم، نغير النص للرسالة الإنجليزية زي الصورة
+                        msgs.innerHTML = "GoldHEN is Already Loaded ...";
+                        var target = (route.engine === 'combined')
+                            ? "afterglow/combined.html?run=1&v=" + Date.now()
+                            : route.path;
+                        setTimeout(function() {
+                            window.location.replace(target);
+                        }, 1500);
+                    } else {
+                        msgs.innerHTML = "❌ غير مدعوم: " + fwVersion;
+                    }
+                } else {
+                    msgs.innerHTML = "❌ strategy.js failed to load";
+                }
+            };
+            document.head.appendChild(script);
+        } else {
+            document.addEventListener("DOMContentLoaded", () => {
+                msgs.innerHTML = 'Unsupported Firmware: <span style="color: red;">' + fwVersion + '</span>';
+            });
+        }
+    }
+    </script>
 </body>
 </html>

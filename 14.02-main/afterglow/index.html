@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ar" manifest="afterglow/combined.appcache">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ME4OO PS STORE - 14.00 / 14.02</title>
+    <link rel="stylesheet" href="../style.css">
+    <style>
+        html, body {
+            background-image: url("../img.jpg") !important;
+            background-size: cover !important;
+            background-position: center !important;
+            background-repeat: no-repeat !important;
+            background-attachment: fixed !important;
+            background-color: #000 !important;
+            color: #fff !important;
+            font-family: Tahoma, Arial, sans-serif !important;
+            text-align: center !important;
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: center !important;
+            justify-content: center !important;
+            min-height: 100vh !important;
+            margin: 0 !important;
+            overflow: hidden !important;
+        }
+        h1 {
+            color: #e0a96d !important;
+            font-size: 32px !important;
+            margin: 0 0 8px 0 !important;
+            font-weight: bold !important;
+            text-shadow: 0 2px 8px #000;
+        }
+        .prayer {
+            color: #fff !important;
+            font-size: 26px !important;
+            font-weight: bold !important;
+            margin: 0 0 10px 0 !important;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.9);
+        }
+        #msgs {
+            color: #fff !important;
+            font-size: 30px !important;
+            font-weight: bold !important;
+            margin-top: 77px !important;
+            margin-bottom: 455px !important;
+            text-shadow: 0 2px 8px #000;
+        }
+        .support-link {
+            color: #fff !important;
+            font-size: 19px !important;
+            text-decoration: none !important;
+            font-weight: bold !important;
+            display: block !important;
+            margin-top: 20px !important;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.9);
+        }
+    </style>
+</head>
+<body>
+    <h1>ME4OO PS STORE</h1>
+    <h2 class="prayer">امانه عليك تصلي على حبيبك النبي</h2>
+
+    <h1 id="msgs" style="font-size: 30px; margin-top: 77px; margin-bottom: 455px;">
+        جاري تحميل GoldHEN... يرجى الانتظار
+    </h1>
+
+    <div class="support-link">💬 للدعم الفني للمحل: 01002342554</div>
+
+    <script>
+    var uaFull = navigator.userAgent;
+    var match = uaFull.match(/PlayStation 4[ /]([\d.]+)/i);
+    var isPS4 = match !== null;
+    var fwVersion = isPS4 ? match[1] : "Unknown";
+    var fwNum = parseFloat(fwVersion);
+
+    function onScriptError() {
+        msgs.innerHTML = "Content not Found! - Clear Browser Data and Re-Install Cache ...";
+    }
+
+    if (!isPS4) {
+        document.addEventListener("DOMContentLoaded", () => {
+            msgs.innerHTML = "يعمل من نظام 14.00 إلى 14.02";
+        });
+    } else {
+        if (fwNum >= 14.00 && fwNum <= 14.02) {
+            var script = document.createElement('script');
+            script.src = "src/strategy.js?v=26";
+            script.onerror = onScriptError;
+            script.onload = function () {
+                if (typeof parsePlayStationUA === 'function' && typeof routeFor === 'function') {
+                    var ps = parsePlayStationUA(navigator.userAgent);
+                    var route = ps ? routeFor(ps.console, ps.major, ps.minor) : null;
+                    if (route && route.supported) {
+                        msgs.innerHTML = "GoldHEN is Already Loaded ...";
+                        var target = (route.engine === 'combined')
+                            ? "afterglow/combined.html?run=1&v=" + Date.now()
+                            : route.path;
+                        setTimeout(function() {
+                            window.location.replace(target);
+                        }, 1500);
+                    } else {
+                        msgs.innerHTML = "❌ غير مدعوم: " + fwVersion;
+                    }
+                } else {
+                    msgs.innerHTML = "❌ strategy.js failed to load";
+                }
+            };
+            document.head.appendChild(script);
+        } else {
+            document.addEventListener("DOMContentLoaded", () => {
+                msgs.innerHTML = 'Unsupported Firmware: <span style="color: red;">' + fwVersion + '</span>';
+            });
+        }
+    }
+    </script>
+</body>
+</html>
