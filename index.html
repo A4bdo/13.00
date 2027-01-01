@@ -128,11 +128,11 @@
             </div>
             <div class="sub-group" style="margin: 5px 0;">
                 <button class="btn" onclick="saveAndRedirect('14.00/index.html')"> نظام 14.00 (Afterglow) </button>
-                <button class="btn" onclick="saveAndRedirect('14.02/index.html')"> نظام 14.02 (Wobkot + Afterglow) </button>
+                <button class="btn" onclick="saveAndRedirect('14.02-main/index.html')"> نظام 14.02 (Wobkot + Afterglow) </button>
             </div>
             <div class="sub-group" style="margin: 5px 0;">
                 <button class="btn" onclick="saveAndRedirect('14.04/host/index.html')"> نظام 14.04 (AF_UNIX) </button>
-                <button class="btn" onclick="saveAndRedirect('14.05/index.html')"> نظام 14.05 (FontFace) </button>
+                <button class="btn" onclick="saveAndRedirect('1405/index.html')"> نظام 14.05 (FontFace) </button>
             </div>
         </div>
         <button id="resetFwBtn" class="reset-btn" style="display: none;" onclick="clearSavedFirmware()">🔄 تغيير النظام المحفوظ تلقائياً</button>
@@ -199,11 +199,11 @@
             } else if (fwNum === 14.00) {
                 targetPath = "14.00/index.html";
             } else if (fwNum === 14.02) {
-                targetPath = "14.02/index.html";
+                targetPath = "14.02-main/index.html";
             } else if (fwNum === 14.04) {
                 targetPath = "14.04/host/index.html";
             } else if (fwNum === 14.05) {
-                targetPath = "14.05/index.html";
+                targetPath = "1405/index.html";
             } else {
                 if (topBar) topBar.innerHTML = "❌ نظامك الحالي (" + fwVersion + ") غير مدعوم في الفحص التلقائي!";
                 return;
